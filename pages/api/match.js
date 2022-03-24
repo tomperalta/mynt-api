@@ -3,7 +3,15 @@
 import { getClosest } from "./helpers"
 
 export default function handler(req, res) {
-	const { color } = req.query
-	console.log(req.query)
-	res.status(200).json({ color: getClosest(color) })
+	if (req.method === "POST") {
+		const { color } = req.body
+
+		if (color) {
+			res.status(200).json({ color: getClosest(color) })
+		} else {
+			res.status(400).json({ message: "Error: missing `color` parameter." })
+		}
+	} else {
+		res.status(405).send({ message: "Only POST requests allowed" })
+	}
 }
