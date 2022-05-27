@@ -3,11 +3,12 @@
 import { getClosest } from "./helpers"
 
 export default function handler(req, res) {
+	res.setHeader("Access-Control-Allow-Origin", "*")
+
 	if (req.method === "POST") {
 		const { color } = req.body
 
 		if (color) {
-			res.setHeader("Access-Control-Allow-Origin", "*")
 			res.status(200).json({ color: getClosest(color) })
 		} else {
 			res.status(400).json({ message: "Error: missing `color` parameter." })
