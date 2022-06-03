@@ -3,7 +3,7 @@ import diff from "color-diff"
 // Colors database
 import database from "../../../data/colors.json"
 
-export const hexToRgb = (color) => {
+export const hexToObject = (color) => {
 	let r = 0,
 		g = 0,
 		b = 0
@@ -28,6 +28,79 @@ export const hexToRgb = (color) => {
 	}
 }
 
+const rgbToObject = (color) => {
+	// This stores the RGB values in an array like: [255, 255, 255]
+	const values = color
+		.slice(color.indexOf("(") + 1, color.indexOf(")"))
+		.split(",")
+
+	return { R: values[0], G: values[1], B: values[2] }
+}
+
+const hslToObject = (color) => {
+	const values = color
+		.slice(color.indexOf("(") + 1, color.indexOf(")"))
+		.replaceAll("%", "")
+		.split(",")
+
+	console.log(values)
+	let h = values[0]
+	let s = values[1]
+	let l = values[2]
+
+	s /= 100
+	l /= 100
+	const k = (n) => (n + h / 30) % 12
+	const a = s * Math.min(l, 1 - l)
+	const f = (n) =>
+		l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))
+
+	return {
+		R: 255 * f(0),
+		G: 255 * f(8),
+		B: 255 * f(4),
+	}
+}
+
+const stringToRgb = (color) => {
+	// Type of color submitted:
+	// - HEX
+	// - RGB
+	// - HSL
+	// - Color name
+
+	// HEX match
+	if (/^#([0-9A-F]{3}){1,2}$/i.test(color)) {
+		return hexToObject(color)
+	}
+
+	// RGB match
+	if (
+		/^rgb\((0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d),(0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d),(0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d)\)$/.test(
+			color
+		)
+	) {
+		return rgbToObject(color)
+	}
+
+	// HSL match
+	if (
+		/^hsl\((0|360|35\d|3[0-4]\d|[12]\d\d|0?\d?\d),(0|100|\d{1,2})%,(0|100|\d{1,2})%\)$/.test(
+			color
+		)
+	) {
+		return hslToObject(color)
+	}
+
+	return false
+}
+
 export const getClosest = (color) => {
-	return diff.closest(hexToRgb(color), database)
+	const colorObject = stringToRgb(color)
+
+	if (!colorObject) {
+		return false
+	}
+
+	return diff.closest(color, database)
 }

@@ -4,14 +4,16 @@ import { useState, useEffect } from "react"
 import styles from "../styles/Home.module.css"
 
 // Helpers
-import { hexToRgb } from "./api/helpers"
+import { hexToObject } from "./api/helpers"
 
 const Home = () => {
 	const [loading, setLoading] = useState(false)
 	const [color, setColor] = useState(null)
 	const [match, setMatch] = useState(null)
 
-	useEffect(() => {
+	const handleSubmit = (event) => {
+		event.preventDefault()
+
 		setMatch(null)
 		setLoading(true)
 		fetch("/api/match", {
@@ -32,22 +34,23 @@ const Home = () => {
 					setLoading(false)
 				}
 			})
-	}, [color])
+	}
 
 	const handleColorChange = (event) => {
 		const {
 			target: { value },
 		} = event
 
-		setColor(hexToRgb(value))
+		setColor(value)
 	}
 
 	return (
 		<div className={styles.container}>
 			<h1>Please select a color</h1>
 
-			<form>
-				<input type="color" onChange={handleColorChange} />
+			<form onSubmit={handleSubmit}>
+				<input type="text" onChange={handleColorChange} />
+				{/* <input type="color" onChange={handleColorChange} /> */}
 			</form>
 
 			<div>
