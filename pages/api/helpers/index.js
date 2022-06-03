@@ -102,5 +102,5 @@ export const getClosest = (color) => {
 		return false
 	}
 
-	return diff.closest(color, database)
+	return diff.closest(colorObject, database)
 }
