@@ -104,3 +104,6 @@ export const getClosest = (color) => {
 
 	return diff.closest(colorObject, database)
 }
+
+export const getColor = (color) =>
+	database.find((_color) => _color.COLORCODE === color)
