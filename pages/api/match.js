@@ -14,8 +14,6 @@ export default function handler(req, res) {
 	if (req.method === "POST") {
 		const { color } = req.body
 
-		console.log(color)
-
 		if (color) {
 			res.status(200).json({ color: getClosest(color) })
 		} else {

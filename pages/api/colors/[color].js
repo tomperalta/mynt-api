@@ -1,6 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 // Helpers
-import { getColor } from "./helpers"
+import { getColor } from "../helpers/"
 
 export default function handler(req, res) {
 	res.setHeader("Access-Control-Allow-Origin", "*")
@@ -15,7 +15,8 @@ export default function handler(req, res) {
 		const { color } = req.query
 
 		if (color) {
-			res.status(200).json({ color: getColor(color) })
+			console.log(getColor(color))
+			res.status(200).json({ color: getColor(color) || false })
 		} else {
 			res.status(400).json({ message: "Error: missing `color` parameter." })
 		}
