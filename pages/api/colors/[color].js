@@ -15,7 +15,6 @@ export default function handler(req, res) {
 		const { color } = req.query
 
 		if (color) {
-			console.log(getColor(color))
 			res.status(200).json({ color: getColor(color) || false })
 		} else {
 			res.status(400).json({ message: "Error: missing `color` parameter." })

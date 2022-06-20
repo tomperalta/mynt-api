@@ -1,3 +1,4 @@
+// Libraries
 import diff from "color-diff"
 
 // Colors database
@@ -43,7 +44,6 @@ const hslToObject = (color) => {
 		.replaceAll("%", "")
 		.split(",")
 
-	console.log(values)
 	let h = values[0]
 	let s = values[1]
 	let l = values[2]
@@ -60,6 +60,14 @@ const hslToObject = (color) => {
 		G: 255 * f(8),
 		B: 255 * f(4),
 	}
+}
+
+const stringSearch = (string) => {
+	return database.filter(
+		(color) =>
+			color.BRAND.toLowerCase().includes(string.toLowerCase()) ||
+			color.COLORNAME.toLowerCase().includes(string.toLowerCase())
+	)
 }
 
 const stringToRgb = (color) => {
@@ -99,7 +107,7 @@ export const getClosest = (color) => {
 	const colorObject = stringToRgb(color)
 
 	if (!colorObject) {
-		return false
+		return stringSearch(color)
 	}
 
 	return diff.closest(colorObject, database)
