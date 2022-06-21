@@ -9,9 +9,9 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "color-diff": "^1.2.0",
-    "colorjs.io": "^0.0.5",
+    "colorjs.io": "^0.0.7",
     "next": "12.1.0",
+    "polished": "^4.2.2",
     "react": "17.0.2",
     "react-dom": "17.0.2"
   },

@@ -1,5 +1,6 @@
 // Libraries
-import diff from "color-diff"
+import { parseToHsl } from "polished"
+import Color from "colorjs.io"
 
 // Colors database
 import database from "../../../data/colors.json"
@@ -70,7 +71,7 @@ const stringSearch = (string) => {
 	)
 }
 
-const stringToRgb = (color) => {
+const stringToHSL = (color) => {
 	// Type of color submitted:
 	// - HEX
 	// - RGB
@@ -78,39 +79,55 @@ const stringToRgb = (color) => {
 	// - Color name
 
 	// HEX match
-	if (/^#([0-9A-F]{3}){1,2}$/i.test(color)) {
-		return hexToObject(color)
-	}
+	// if (/^#([0-9A-F]{3}){1,2}$/i.test(color)) {
+	// 	return hexToObject(color)
+	// }
 
-	// RGB match
-	if (
-		/^rgb\((0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d),(0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d),(0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d)\)$/.test(
-			color
-		)
-	) {
-		return rgbToObject(color)
-	}
+	// // RGB match
+	// if (
+	// 	/^rgb\((0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d),(0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d),(0|255|25[0-4]|2[0-4]\d|1\d\d|0?\d?\d)\)$/.test(
+	// 		color
+	// 	)
+	// ) {
+	// 	return rgbToObject(color)
+	// }
 
-	// HSL match
-	if (
-		/^hsl\((0|360|35\d|3[0-4]\d|[12]\d\d|0?\d?\d),(0|100|\d{1,2})%,(0|100|\d{1,2})%\)$/.test(
-			color
-		)
-	) {
-		return hslToObject(color)
-	}
+	// // HSL match
+	// if (
+	// 	/^hsl\((0|360|35\d|3[0-4]\d|[12]\d\d|0?\d?\d),(0|100|\d{1,2})%,(0|100|\d{1,2})%\)$/.test(
+	// 		color
+	// 	)
+	// ) {
+	// 	return hslToObject(color)
+	// }
 
-	return false
+	try {
+		return parseToHsl(color)
+	} catch (error) {
+		return false
+	}
 }
 
 export const getClosest = (color) => {
-	const colorObject = stringToRgb(color)
+	const colorObject = stringToHSL(color)
 
 	if (!colorObject) {
 		return stringSearch(color)
 	}
 
-	return diff.closest(colorObject, database)
+	const searchColor = new Color("hsl", Object.values(colorObject))
+
+	const sortedDatabase = database.sort((a, b) => {
+		const colorA = new Color("hsl", Object.values(stringToHSL(a.HEX)))
+		const colorB = new Color("hsl", Object.values(stringToHSL(b.HEX)))
+
+		const deltaA = colorA.deltaE76(searchColor)
+		const deltaB = colorB.deltaE76(searchColor)
+
+		return deltaA - deltaB
+	})
+
+	return sortedDatabase[0]
 }
 
 export const getColor = (color) =>
