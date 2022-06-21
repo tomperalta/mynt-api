@@ -64,11 +64,16 @@ const hslToObject = (color) => {
 }
 
 const stringSearch = (string) => {
-	return database.filter(
-		(color) =>
+	return database.filter((color) => {
+		console.log(color.BRAND.concat(" " + color.COLORNAME))
+		return (
 			color.BRAND.toLowerCase().includes(string.toLowerCase()) ||
-			color.COLORNAME.toLowerCase().includes(string.toLowerCase())
-	)
+			color.COLORNAME.toLowerCase().includes(string.toLowerCase()) ||
+			color.BRAND.concat(" " + color.COLORNAME)
+				.toLowerCase()
+				.includes(string.toLowerCase())
+		)
+	})
 }
 
 const stringToHSL = (color) => {
@@ -108,6 +113,25 @@ const stringToHSL = (color) => {
 	}
 }
 
+export const getMatchingScore = (colorA, colorB) => {
+	let toReturn
+	const resultDelta = colorA.deltaE(colorB) * 100
+
+	console.log(`Delta: ${resultDelta}`)
+
+	if (resultDelta <= 1) {
+		toReturn = "A"
+	} else if (resultDelta <= 2) {
+		toReturn = "B"
+	} else if (resultDelta <= 3.5) {
+		toReturn = "C"
+	} else {
+		toReturn = "D"
+	}
+
+	return toReturn
+}
+
 export const getClosest = (color) => {
 	const colorObject = stringToHSL(color)
 
@@ -121,13 +145,22 @@ export const getClosest = (color) => {
 		const colorA = new Color("hsl", Object.values(stringToHSL(a.HEX)))
 		const colorB = new Color("hsl", Object.values(stringToHSL(b.HEX)))
 
-		const deltaA = colorA.deltaE76(searchColor)
-		const deltaB = colorB.deltaE76(searchColor)
+		const deltaA = colorA.deltaE(searchColor)
+		const deltaB = colorB.deltaE(searchColor)
 
 		return deltaA - deltaB
 	})
 
-	return sortedDatabase[0]
+	const result = sortedDatabase[0]
+
+	const matchingScore = getMatchingScore(
+		searchColor,
+		new Color("hsl", Object.values(stringToHSL(result.HEX)))
+	)
+
+	result.MATCHING_SCORE = matchingScore
+
+	return result
 }
 
 export const getColor = (color) =>
