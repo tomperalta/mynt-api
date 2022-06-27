@@ -115,7 +115,7 @@ const stringToHSL = (color) => {
 
 export const getMatchingScore = (colorA, colorB) => {
 	let toReturn
-	const resultDelta = colorA.deltaE(colorB) * 100
+	const resultDelta = colorA.distance(colorB, "lab")
 
 	console.log(`Delta: ${resultDelta}`)
 
@@ -139,24 +139,21 @@ export const getClosest = (color) => {
 		return stringSearch(color)
 	}
 
-	const searchColor = new Color("hsl", Object.values(colorObject))
+	const searchColor = new Color(color)
 
 	const sortedDatabase = database.sort((a, b) => {
-		const colorA = new Color("hsl", Object.values(stringToHSL(a.HEX)))
-		const colorB = new Color("hsl", Object.values(stringToHSL(b.HEX)))
+		const colorA = new Color(a.HEX)
+		const colorB = new Color(b.HEX)
 
-		const deltaA = colorA.deltaE(searchColor)
-		const deltaB = colorB.deltaE(searchColor)
+		const deltaA = colorA.distance(searchColor, "lab")
+		const deltaB = colorB.distance(searchColor, "lab")
 
 		return deltaA - deltaB
 	})
 
 	const result = sortedDatabase[0]
 
-	const matchingScore = getMatchingScore(
-		searchColor,
-		new Color("hsl", Object.values(stringToHSL(result.HEX)))
-	)
+	const matchingScore = getMatchingScore(searchColor, new Color(result.HEX))
 
 	result.MATCHING_SCORE = matchingScore
 
