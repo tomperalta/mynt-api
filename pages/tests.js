@@ -98,6 +98,7 @@ const Tests = () => {
 								<div style={{ display: "flex", flexWrap: "wrap" }}>
 									{match.colors.map((color) => (
 										<div
+											key={color.HEX}
 											style={{
 												width: "20%",
 												aspectRatio: "1",
