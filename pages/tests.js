@@ -75,7 +75,7 @@ const Tests = () => {
 			<div>
 				{matches &&
 					matches.map((match) => (
-						<div style={{ minHeight: "100vh" }}>
+						<div style={{ minHeight: "100vh" }} key={match.HEX}>
 							<h1>{match.space}</h1>
 
 							<div>
