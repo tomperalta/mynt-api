@@ -43,7 +43,7 @@ const Tests = () => {
 				return deltaA - deltaB
 			})
 
-			_toReturn.colors = sortedDatabase.slice(0, 5)
+			_toReturn.colors = sortedDatabase
 
 			toReturn.push(_toReturn)
 		})
@@ -100,13 +100,14 @@ const Tests = () => {
 										<div
 											key={color.HEX}
 											style={{
-												width: "20%",
+												width: "10%",
 												aspectRatio: "1",
 												display: "flex",
 												flexDirection: "column",
 												alignItems: "center",
 												justifyContent: "center",
 												backgroundColor: color.HEX,
+												fontSize: "10px",
 											}}
 										>
 											<p>{color.HEX}</p>

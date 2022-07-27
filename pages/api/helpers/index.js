@@ -119,14 +119,12 @@ export const getMatchingScore = (colorA, colorB) => {
 
 	console.log(`Delta: ${resultDelta}`)
 
-	if (resultDelta <= 1) {
+	if (resultDelta <= 2) {
 		toReturn = "A"
-	} else if (resultDelta <= 2) {
-		toReturn = "B"
 	} else if (resultDelta <= 3.5) {
-		toReturn = "C"
+		toReturn = "B"
 	} else {
-		toReturn = "D"
+		toReturn = "C"
 	}
 
 	return toReturn
