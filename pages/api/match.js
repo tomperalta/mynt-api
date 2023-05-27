@@ -3,25 +3,25 @@
 import { getClosest } from "./helpers"
 
 export default function handler(req, res) {
-	res.setHeader("Access-Control-Allow-Origin", "*")
-	res.setHeader("Access-Control-Allow-Credentials", "true")
-	res.setHeader("Access-Control-Allow-Methods", "GET,HEAD,OPTIONS,POST,PUT")
-	res.setHeader(
-		"Access-Control-Allow-Headers",
-		"Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers"
-	)
+  res.setHeader("Access-Control-Allow-Origin", "*")
+  res.setHeader("Access-Control-Allow-Credentials", "true")
+  res.setHeader("Access-Control-Allow-Methods", "GET,HEAD,OPTIONS,POST,PUT")
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers"
+  )
 
-	if (req.method === "POST") {
-		const { color } = req.body
+  if (req.method === "POST") {
+    const { color } = req.body
 
-		if (color) {
-			res.status(200).json({ color: getClosest(color) })
-		} else {
-			res.status(400).json({ message: "Error: missing `color` parameter." })
-		}
-	} else if (req.method === "OPTIONS") {
-		res.status(200).end()
-	} else {
-		res.status(405).send({ message: "Only POST requests allowed" })
-	}
+    if (color) {
+      res.status(200).json({ color: getClosest(color) })
+    } else {
+      res.status(400).json({ message: "Error: missing `color` parameter." })
+    }
+  } else if (req.method === "OPTIONS") {
+    res.status(200).end()
+  } else {
+    res.status(405).send({ message: "Only POST requests allowed" })
+  }
 }

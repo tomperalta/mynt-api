@@ -1,0 +1,11 @@
+{
+  "peacock.color": "#012334",
+  "workbench.colorCustomizations": {
+    "commandCenter.border": "#e7e7e799",
+    "sash.hoverBorder": "#024566",
+    "titleBar.activeBackground": "#012334",
+    "titleBar.activeForeground": "#e7e7e7",
+    "titleBar.inactiveBackground": "#01233499",
+    "titleBar.inactiveForeground": "#e7e7e799"
+  }
+}
