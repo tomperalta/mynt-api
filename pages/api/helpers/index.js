@@ -1,6 +1,7 @@
 // Libraries
 import { parseToHsl } from "polished"
 import Color from "colorjs.io"
+import Fuse from "fuse.js"
 
 // Colors database
 import database from "../../../data/colors.json"
@@ -63,14 +64,21 @@ const hslToObject = (color) => {
   }
 }
 
-const stringSearch = (string) => {
-  let input = string.toLowerCase()
+const stringSearch = (input) => {
+  const fuse = new Fuse(database, {
+    includeScore: true,
+    minMatchCharLength: 3,
+    keys: [
+      {
+        name: "KEYWORDS",
+        getFn: (color) => color.KEYWORDS.split(","),
+      },
+    ],
+  })
 
-  return database.filter((color) =>
-    color.KEYWORDS.split(",").find((keyword) =>
-      keyword.toLowerCase().includes(input)
-    )
-  )
+  const toReturn = fuse.search(input)
+
+  return toReturn
 }
 
 const stringToHSL = (color) => {
